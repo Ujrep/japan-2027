@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Japan May 2027</title>
+<meta name="claude:search" content="A day-by-day travel itinerary for a 15-day trip through Japan: Tokyo, Kanazawa, Kyoto, a temple night on Koyasan and Osaka, with day trips to Hakone, Nara and Himeji Castle. Each day lists plans, timing tips and what to book, with a booking checklist you can tick off and a budget summary. Looks like an illustrated rail route map above a stack of day cards, in white, indigo and torii red.">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0f1420);--ink:light-dark(#16181d,#eef0f5);--mute:light-dark(#5b6170,#a3aabb);
+--ind:light-dark(#233a75,#7f9cf0);--indbg:light-dark(#233a75,#18244a);--red:light-dark(#d7261e,#ff5a4a);
+--soft:light-dark(#f2f4fa,#161d2e);--rule:light-dark(#dfe3ec,#283149);--gold:light-dark(#c98a12,#f0b84a)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Inter,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:"Zen Kaku Gothic New",Inter,sans-serif;line-height:1.05;margin:0}
+h1{font-size:clamp(34px,6vw,52px);font-weight:900}
+h2{font-size:clamp(28px,4vw,40px);font-weight:900;margin-bottom:20px}
+h3{font-size:22px;font-weight:700}
+.band{padding-block:clamp(28px,4vw,64px);padding-left:max(5vw,16px);padding-right:max(5vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+.lede{font-size:18px;color:var(--mute);max-width:62ch;margin:12px 0 0}
+svg.route{width:100%;height:auto;display:block;margin-top:20px;max-height:58vh}
+.route text{font:700 21px "Zen Kaku Gothic New",Inter,sans-serif;fill:var(--ink)}
+.route .sub{font:500 15px Inter,sans-serif;fill:var(--mute)}
+.nights{display:flex;gap:4px;margin-top:18px;border-radius:6px;overflow:hidden}
+.nights div{padding:10px 12px;color:#fff;font-weight:600;font-size:14px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.nights span{display:block;font-weight:400;opacity:.85;font-size:13px}
+.links{display:flex;gap:8px;overflow-x:auto;padding:12px max(5vw,16px);border-block:1px solid var(--rule);background:var(--bg)}
+.links a{flex:none;color:var(--ind);text-decoration:none;font-weight:600;padding:10px 14px;border-radius:999px;background:var(--soft)}
+.links a:focus-visible,a:focus-visible,input:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+.links{position:sticky;top:0;z-index:5;align-items:center}
+.brand{flex:none;font:900 18px "Zen Kaku Gothic New",Inter,sans-serif;margin-right:10px}
+.links a[aria-current=page]{background:var(--ind);color:#fff}
+@media(max-width:600px){.brand{display:none}}
+[data-page][hidden]{display:none!important}
+.page-top{min-height:calc(100vh - 140px)}
+.days{display:grid;gap:16px}
+.day{display:grid;grid-template-columns:110px minmax(0,1fr);gap:0 24px;padding:22px 0;border-top:1px solid var(--rule)}
+.when b{display:block;font:900 44px/1 "Zen Kaku Gothic New",sans-serif;color:var(--ind)}
+.when{color:var(--mute);font-size:14px}
+.when i{display:inline-block;margin-top:8px;font-style:normal;color:#fff;padding:2px 8px;border-radius:4px;font-size:13px;font-weight:600}
+.day ul{margin:10px 0 0;padding-left:20px}
+.day li{margin:4px 0}
+.tip{margin:12px 0 0;padding:10px 14px;background:var(--soft);border-radius:6px;font-size:15px}
+.tip b{color:var(--red)}
+.chg{display:inline-block;font-size:13px;font-weight:600;color:var(--red);margin-left:8px;vertical-align:middle}
+.opt{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.opt div{border:2px solid var(--rule);border-radius:8px;padding:12px 14px}
+.opt div.pick{border-color:var(--ind)}
+.opt h4{margin:0 0 4px;font-size:16px}
+@media(max-width:600px){.day{grid-template-columns:minmax(0,1fr)}.when b{display:inline;font-size:30px;margin-right:8px}}
+.book{background:var(--indbg);color:#fff}
+.book h2{color:#fff}
+.book .lede{color:#cdd6f3}
+.chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-top:20px}
+.chk label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:rgba(255,255,255,.08);border-radius:8px;cursor:pointer;min-height:44px}
+.chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--red)}
+.chk small{display:block;color:#cdd6f3;font-size:14px}
+.chk label:has(input:checked) b{text-decoration:line-through;opacity:.7}
+.due{display:block;width:fit-content;font-style:normal;font-size:12px;font-weight:600;letter-spacing:.02em;padding:2px 9px;border-radius:999px;background:rgba(255,255,255,.16);color:#fff;margin-bottom:5px}
+.due.soon{background:#e0b341;color:#1b1608}
+.due.late{background:#d8332b;color:#fff}
+.chk label:has(input:checked) .due{background:rgba(255,255,255,.1);color:#cdd6f3}
+.prog{margin-top:16px;height:10px;background:rgba(255,255,255,.15);border-radius:5px;overflow:hidden}
+.prog div{height:100%;background:var(--red);transition:width .3s}
+@media(prefers-reduced-motion:reduce){.prog div{transition:none}}
+.totals{display:grid;grid-template-columns:repeat(auto-fit,minmax(170px,1fr));gap:16px;margin-top:22px}
+.totals div{background:var(--soft);border-radius:12px;padding:16px 18px}
+.totals b{display:block;font:900 clamp(28px,3.6vw,38px)/1.1 "Zen Kaku Gothic New",sans-serif;color:var(--ind)}
+.totals span{color:var(--mute);font-size:14px}
+.mix{display:flex;gap:3px;margin-top:18px;border-radius:6px;overflow:hidden}
+.mix div{padding:8px 10px;color:#fff;font-size:13px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.bgrp{margin-top:34px}
+.bgrp h3{display:flex;align-items:center;gap:10px;margin-bottom:10px}
+.bgrp h3 i{width:14px;height:14px;border-radius:3px;flex:none}
+.tw{overflow-x:auto}
+.bt{width:100%;border-collapse:collapse;font-size:15px}
+.bt th{text-align:left;font-size:13px;font-weight:600;color:var(--mute);padding:6px 10px;border-bottom:2px solid var(--rule);white-space:nowrap}
+.bt td{padding:10px;border-bottom:1px solid var(--rule);vertical-align:top}
+.bt td small{display:block;color:var(--mute);font-size:13px}
+.bt .n{text-align:right;font-variant-numeric:tabular-nums;white-space:nowrap}
+.bt tfoot td{font-weight:700;border-bottom:0;border-top:2px solid var(--ink)}
+.bt .show-s{display:none}
+@media(max-width:600px){.bt .hide-s{display:none}.bt .show-s{display:block;color:var(--ink)}}
+.money{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;margin-top:10px}
+.big{font:900 clamp(30px,4vw,42px)/1.1 "Zen Kaku Gothic New",sans-serif;color:var(--ind)}
+.money p{margin:6px 0 0;color:var(--mute)}
+.know{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px 32px}
+.know h3{font-size:18px;margin-bottom:6px}
+.know p{margin:0}
+.note{font-size:14px;color:var(--mute);margin-top:18px}
+footer{font-size:14px;color:var(--mute)}
+</style>
+</head>
+<body>
+
+<nav class="links" aria-label="Pages">
+  <span class="brand">Japan · May 2027</span><a href="#trip" aria-current="page">Day by day</a><a href="#book">Book ahead</a><a href="#budget">Budget</a><a href="#know">Good to know</a>
+</nav>
+
+<div data-page="trip">
+<header class="band"><div class="wrap">
+  <h1>Japan, 12–26 May 2027</h1>
+  <p class="lede">15 days, 14 nights, two people, flying from Bucharest, no JR Pass. Tokyo → Kanazawa → Kyoto → a night on Koyasan → Osaka, flying home from Kansai Airport (KIX).</p>
+  <svg class="route" viewBox="0 0 700 360" role="img" aria-label="Route map: Tokyo to Kanazawa by Hokuriku Shinkansen, Kanazawa to Kyoto via Tsuruga, Kyoto to Koyasan, Koyasan to Osaka, then home from Kansai Airport, with day trips to Hakone, Nara and Himeji">
+    <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--soft)"/><stop offset="1" stop-color="var(--bg)"/></linearGradient></defs>
+    <path d="M470 360 l44 -66 l14 14 l12 -18 l46 70z" fill="var(--soft)"/>
+    <path d="M514 294 l14 14 l12 -18 l-8 -12 l-6 0z" fill="var(--bg)" stroke="var(--rule)"/>
+    <g fill="none" stroke-linecap="round">
+      <path d="M600 150 C560 60 430 40 330 60" stroke="var(--ind)" stroke-width="10"/>
+      <path d="M330 60 C290 100 255 140 250 190" stroke="var(--gold)" stroke-width="10"/>
+      <path d="M250 190 C255 255 235 295 210 320" stroke="#3d7a4f" stroke-width="10"/>
+      <path d="M210 320 C185 295 160 275 150 250" stroke="var(--red)" stroke-width="10"/>
+      <g stroke="var(--mute)" stroke-width="3" stroke-dasharray="2 8">
+        <path d="M600 150 L540 245"/><path d="M250 190 L330 265"/><path d="M150 250 L80 305"/><path d="M150 250 L100 185"/>
+      </g>
+    </g>
+    <g fill="var(--bg)" stroke="var(--ink)" stroke-width="4">
+      <circle cx="600" cy="150" r="13"/><circle cx="330" cy="60" r="11"/><circle cx="250" cy="190" r="13"/><circle cx="210" cy="320" r="10"/><circle cx="150" cy="250" r="13"/>
+    </g>
+    <g fill="var(--mute)"><circle cx="540" cy="245" r="6"/><circle cx="330" cy="265" r="6"/><circle cx="100" cy="185" r="6"/></g>
+    <path d="M80 305 l-22 -6 l0 -6 l16 2 l10 -14 l6 2 l-6 14 l12 4 l4 -6 l4 1 l-2 9 l-7 3 l-1 7 l-4 1 l-3 -8z" fill="var(--red)"/>
+    <text x="622" y="146">Tokyo</text><text class="sub" x="622" y="167">5 nights</text>
+    <text x="348" y="44">Kanazawa</text><text class="sub" x="348" y="22">1 night</text>
+    <text x="230" y="180" text-anchor="end">Kyoto</text><text class="sub" x="230" y="158" text-anchor="end">4 nights</text>
+    <text x="228" y="336">Koyasan</text><text class="sub" x="228" y="356">1 night</text>
+    <text x="40" y="236">Osaka</text><text class="sub" x="40" y="214">3 nights</text>
+    <text class="sub" x="20" y="340">Fly home, KIX</text>
+    <text class="sub" x="552" y="258">Hakone</text>
+    <text class="sub" x="342" y="278">Nara</text>
+    <text class="sub" x="40" y="174">Himeji</text>
+    <text class="sub" x="390" y="112" style="fill:var(--ind)">Hokuriku Shinkansen</text>
+    <text class="sub" x="290" y="140" style="fill:var(--gold)">via Tsuruga</text>
+  </svg>
+  <div class="nights" aria-label="Nights by city">
+    <div style="flex:5;background:var(--ind)">Tokyo<span>12–17 May · 5</span></div>
+    <div style="flex:1.4;background:var(--gold)">Kanazawa<span>1</span></div>
+    <div style="flex:4;background:#5a3d8a">Kyoto<span>18–22 May · 4</span></div>
+    <div style="flex:1.4;background:#3d7a4f">Koyasan<span>1</span></div>
+    <div style="flex:3;background:var(--red)">Osaka<span>23–26 May · 3</span></div>
+  </div>
+</div></header>
+
+
+<section class="band" id="days"><div class="wrap">
+  <h2>Day by day</h2>
+  <p class="note" style="margin-top:-8px">Items marked "changed" were moved from the first draft to dodge weekend crowds, catch the sumo, or end in Osaka for the flight home.</p>
+  <div class="days" id="daylist"></div>
+</div></section>
+
+</div>
+
+<section class="band book page-top" id="book" data-page="book" hidden><div class="wrap">
+  <h2>Book ahead</h2>
+  <p class="lede">In the order to book them. “Book by” is the latest sensible date; “Opens” is the day sales or seats open, so book on that day. Ticks are saved in this browser only.</p>
+  <div class="prog"><div id="bar" style="width:0"></div></div>
+  <div class="chk" id="chk"></div>
+</div></section>
+
+<section class="band page-top" id="budget" data-page="budget" hidden><div class="wrap">
+  <h2>Budget for two</h2>
+  <p class="lede">Every cost line by line, for both of you together. Each line shows a low and a high estimate: mid-range hotels, everyday food with one splurge dinner. Japan prices are converted at about €1 = ¥170.</p>
+  <div class="totals" id="totals"></div>
+  <div class="mix" id="mix" aria-label="Share of the budget by category"></div>
+  <div id="budtables"></div>
+  <p class="note">Not included: shopping and souvenirs. Kyoto hotels in mid-May are the line most likely to run over, so book them first. Prices are estimates; check them again when you book.</p>
+</div></section>
+
+<section class="band page-top" id="know" data-page="know" hidden><div class="wrap">
+  <h2>Good to know</h2>
+  <div class="know" id="knowlist"></div>
+  <p class="note">Kyoto has no airport of its own: KIX is about 75 min from Kyoto by the Haruka express and about 40 min from Namba. Weekdays are for May 2027. Check sumo dates, opening hours and the tax-free rules nearer the time.</p>
+  <details class="credits"><summary>Photo credits</summary><p>Photos from Wikimedia Commons, used under their free licences. Each links to its source page.</p><ul id="credits"></ul></details>
+</div></section>
+
+<footer class="band"><div class="wrap">Itinerary for 12–26 May 2027 · 5 Tokyo · 1 Kanazawa · 4 Kyoto · 1 Koyasan · 3 Osaka</div></footer>
+
+<script>
+{
+const C={Tokyo:'var(--ind)',Kanazawa:'var(--gold)',Kyoto:'#5a3d8a',Osaka:'var(--red)',Travel:'#3d7a4f'};
+const days=[
+{d:12,w:'Wed',b:'Tokyo',t:'Arrive in Tokyo',l:['Land around 19:00. Buy or top up Suica on your phone before leaving the airport.','Check in, drop bags, casual ramen or izakaya near the hotel.','Short walk to shake off the flight, early night.'],tip:'Flying in from Bucharest with one stop. From Narita take the Skyliner or Narita Express; from Haneda the Keikyu line or monorail.'},
+{d:13,w:'Thu',b:'Tokyo',t:'Hakone day trip',c:1,l:['Odakyu Romancecar from Shinjuku to Hakone-Yumoto.','Hakone loop: tozan train, cable car, ropeway over Owakudani, boat across Lake Ashi.','Soak at Hakone Yuryo before heading back to Tokyo.'],tip:'<b>Moved from Saturday.</b> Weekday crowds are far lighter. Go early: Fuji is most often visible in the morning. The Hakone Free Pass covers the loop.'},
+{d:14,w:'Fri',b:'Tokyo',t:'Asakusa by river to Ginza',l:['Senso-ji early, before 9:00, then Nakamise street.','Sumida River water bus from Asakusa to Hamarikyu Gardens; matcha in the teahouse on the pond.','Walk into Ginza for the afternoon.','Evening at teamLab Planets in Toyosu, close to Hamarikyu.'],tip:'The boat turns a transfer into a sight. Book teamLab for a fixed slot.'},
+{d:15,w:'Sat',b:'Tokyo',t:'Shinjuku, Akihabara and sumo',c:1,l:['Shinjuku Gyoen garden at opening.','Akihabara for lunch and a wander.','Sumo at Ryogoku Kokugikan, two stops from Akihabara. Top division bouts run late afternoon.','Dinner at Omoide Yokocho, then the free Tokyo Metropolitan Government Building observatory.'],tip:'<b>The May tournament usually runs about 9–23 May 2027.</b> Confirm the dates and buy tickets the day they go on sale. No tickets? Swap sumo for the Ninja Restaurant in Akasaka.'},
+{d:16,w:'Sun',b:'Tokyo',t:'Meiji Shrine, Harajuku, Shibuya',c:1,l:['Meiji Shrine in the morning, then Yoyogi Park, which is at its liveliest on Sundays.','Harajuku: Takeshita Street and soufflé pancakes.','Shibuya Crossing, then Shibuya Sky at sunset.'],tip:'<b>Tonight:</b> ask the front desk to forward your big bags to the Kyoto hotel for 18 May. You travel to Kanazawa with a day bag.'},
+{d:17,w:'Mon',b:'Travel',t:'Tokyo → Kanazawa',l:['Hokuriku Shinkansen (Kagayaki), about 2.5 h.','Omicho Market for a seafood lunch.','Kanazawa Castle and Kenroku-en; try wagashi in the garden teahouse.','Higashi Chaya district at dusk.'],tip:'The 21st Century Museum is closed on Mondays, so leave it out today.'},
+{d:18,w:'Tue',b:'Travel',t:'Kanazawa → Kyoto (Gion)',l:['Shinkansen to Tsuruga, change to the Thunderbird to Kyoto, about 2 h 10 min in total.','Check in; your forwarded bags should be waiting.','Nishiki Market, Pontocho, Yasaka Shrine and Gion in the evening.'],tip:'Book both legs together as one ticket on JR West online.'},
+{d:19,w:'Wed',b:'Kyoto',t:'Fushimi Inari + Nara',l:['Fushimi Inari by 7:30. Climb at least to the Yotsutsuji viewpoint, about 45 min up.','From JR Inari station, carry on along the JR Nara line to Nara.','Nara Park deer, Todai-ji, Kasuga Taisha.'],tip:'Fushimi Inari is on the way to Nara, so there is no doubling back.'},
+{d:20,w:'Thu',b:'Kyoto',t:'Arashiyama + Kinkaku-ji',c:1,l:['Bamboo grove by 7:30, then Tenryu-ji.','Sagano Romantic Train, with the Hozugawa river boat if you want the full loop.','Iwatayama Monkey Park.','Kinkaku-ji in the afternoon.'],tip:'<b>Moved from Sunday.</b> Arashiyama on a weekend is shoulder to shoulder. Sagano Train tickets open one month ahead.'},
+{d:21,w:'Fri',b:'Kyoto',t:'Kyoto East',c:1,l:['Kiyomizu-dera at opening, then down through Sannenzaka and Ninenzaka.','Nanzen-ji and its brick aqueduct.','Philosopher\'s Path; Eikan-do if you have time (it is best known for autumn leaves).','Farewell-to-Kyoto kaiseki dinner.'],tip:'<b>Tonight:</b> ask the front desk to forward your big bags to the Osaka hotel for 23 May. Take an overnight bag to Koyasan.'},
+{d:22,w:'Sat',b:'Travel',t:'Kyoto → Koyasan',c:1,opt:1},
+{d:23,w:'Sun',b:'Travel',t:'Koyasan → Osaka',c:1,l:['Morning prayers at the temple, breakfast, last walk through Okunoin.','Cable car down, then the Nankai line straight to Namba, about 1 h 45 min. No change of trains in between.','Check in; your bags should be waiting.','Kuromon Market, then Dotonbori at night.'],tip:'Stay around Namba: the airport train leaves from there and the food streets are on the doorstep.'},
+{d:24,w:'Mon',b:'Osaka',t:'Osaka highlights',c:1,l:['Osaka Castle in the morning, while it is quiet.','Shinsekai and Tsutenkaku tower in the afternoon; kushikatsu for a snack.','Dinner at Zauo (catch your own fish), then teamLab Botanical Garden after dark.'],tip:'<b>Moved from Saturday</b>, and a Monday suits Osaka Castle. Check teamLab Botanical Garden is open that evening.'},
+{d:25,w:'Tue',b:'Osaka',t:'Himeji Castle + Umeda',c:1,l:['JR Special Rapid from Osaka station to Himeji, about 1 h. Leave around 8:15.','Himeji Castle at its 9:00 opening, before the tour groups; allow 2 h for the climb through the keep.','Koko-en, the gardens right beside the castle.','Back in Osaka by mid-afternoon. The train arrives at Osaka station, which is Umeda: last shopping, Don Quijote, souvenirs.','Umeda Sky Building at sunset, then a last street-food dinner around Dotonbori.'],tip:'<b>Himeji is not in Osaka:</b> it is about 90 km west, so it is a half-day trip. The Shinkansen from Shin-Osaka takes 30 min if you want to save time. Pack tax-free purchases in your carry-on tonight.'},
+{d:26,w:'Wed',b:'Osaka',t:'Fly home from KIX',l:['Relaxed checkout.','Nankai Rapi:t from Namba to Kansai Airport, about 40 min.'],tip:'Allow time for the tax-free check at customs before security.'}
+];
+const opts=`<div class="opt"><div class="pick"><h4>A · Temple overnight (recommended)</h4>Kyoto → Osaka → Nankai line → cable car, about 3 h. Okunoin cemetery in daylight, vegetarian temple dinner, night walk through Okunoin. Koyasan sits on the line between Kyoto and Osaka, so the next morning you carry straight on to Osaka.</div><div><h4>B · Uji, then a 5th Kyoto night</h4>20 min from Kyoto. Byodo-in temple and matcha tastings along the river, back by mid-afternoon. Next day take the train to Osaka (about 30 min) instead.</div></div><p class="tip">Saturday is the busiest night on Koyasan, so book the temple early.</p>`;
+document.getElementById('daylist').innerHTML=days.map((x,i)=>`<article class="day" id="day-${i+1}"><div class="when"><b>${i+1}</b>${x.w} ${x.d} May<br><i style="background:${C[x.b]}">${x.b==='Travel'?'Travel day':x.b}</i></div><div><h3>${x.t}${x.c?'<span class="chg">changed</span>':''}</h3>${x.opt?opts:`<ul>${x.l.map(s=>`<li>${s}</li>`).join('')}</ul><p class="tip">${x.tip}</p>`}</div></article>`).join('');
+
+const book=[
+['flight','Flights: Bucharest → Tokyo, Kansai (KIX) → Bucharest','2027-01-31','by','Search it as one open-jaw ticket. One stop each way (Istanbul, Doha, Dubai or a European hub); make sure you land in Tokyo around 19:00 on 12 May.'],
+['kyoto','Kyoto hotel (4 nights, 18–22 May)','2027-01-31','by','Mid-May is busy, so Kyoto goes first.'],
+['tokyo','Tokyo hotel (5 nights)','2027-02-28','by','Pick one with free cancellation.'],
+['osaka','Osaka hotel near Namba (3 nights, 23–26 May)','2027-02-28','by','Near Namba for the Rapi:t to the airport.'],
+['kanazawa','Kanazawa hotel','2027-02-28','by','One night, near the station.'],
+['koya','Koyasan temple stay, Sat 22 May','2027-02-22','by','About 3 months ahead; Saturdays fill first.'],
+['kaiseki','Kaiseki dinner, Fri 21 May','2027-03-21','by','2 months ahead for the best places.'],
+['sumo','Sumo tickets, Sat 15 May','2027-04-03','opens','Sales usually open in early April and good seats go within hours. Confirm the 2027 date in February.'],
+['ninja','Ninja Restaurant (backup for sumo)','2027-04-10','by','Only if you got no sumo tickets.'],
+['tlp','teamLab Planets, Thu 13 May','2027-04-13','by','About a month ahead.'],
+['shinkansen','Tokyo → Kanazawa → Kyoto trains','2027-04-17','opens','Seats open one month ahead on JR East or JR West online. Book both legs that day.'],
+['sky','Shibuya Sky sunset slot, Sun 16 May','2027-04-18','opens','Tickets open 4 weeks ahead; sunset slots sell out the same day.'],
+['sagano','Sagano Romantic Train, Thu 20 May','2027-04-20','opens','Seats open one month ahead.'],
+['tlb','teamLab Botanical Garden Osaka, Mon 24 May','2027-04-24','by','About a month ahead.'],
+['zauo','Zauo Osaka, Mon 24 May','2027-04-24','by','About a month ahead.'],
+['esim','eSIM and Suica in Apple Wallet','2027-05-05','by','The week before you fly.']
+];
+let st={};try{st=JSON.parse(localStorage.getItem('jp27')||'{}')}catch(e){}
+const chk=document.getElementById('chk');
+const MO=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+const today=new Date();today.setHours(0,0,0,0);
+const due=(iso,kind)=>{const d=new Date(iso+'T00:00:00'),n=Math.round((d-today)/864e5),f=`${d.getDate()} ${MO[d.getMonth()]} ${d.getFullYear()}`;
+ const cls=kind==='opens'?(n<0?'':n<=14?'soon':''):(n<0?'late':n<=30?'soon':'');
+ const rel=n<0?(kind==='opens'?'open now':`${-n} day${n==-1?'':'s'} late`):n===0?'today':n<=60?`in ${n} day${n==1?'':'s'}`:'';
+ return `<em class="due ${cls}">${kind==='opens'?'Opens':'Book by'} ${f}${rel?` · ${rel}`:''}</em>`};
+book.sort((x,y)=>x[2].localeCompare(y[2]));
+chk.innerHTML=book.map(([k,t,d,kind,s])=>`<label><input type="checkbox" id="b-${k}" ${st[k]?'checked':''}><span>${due(d,kind)}<b>${t}</b><small>${s}</small></span></label>`).join('');
+const bar=document.getElementById('bar');
+const upd=()=>{const n=book.filter(([k])=>document.getElementById('b-'+k).checked).length;bar.style.width=(n/book.length*100)+'%'};
+chk.addEventListener('change',e=>{const k=e.target.id.slice(2);st[k]=e.target.checked;try{localStorage.setItem('jp27',JSON.stringify(st))}catch(err){}upd()});
+upd();
+
+const know=[
+['Forward your luggage twice','Takkyubin from the hotel desk, about ¥2,000–3,000 a bag. Tokyo → Kyoto on day 5, Kyoto → Osaka on day 10, so you only carry a day bag to Kanazawa and Koyasan.'],
+['Pay with Suica','Add it to Apple Wallet. It works on trains, metro and buses in every city here, and at convenience stores.'],
+['Trains without a JR Pass','Only one long journey now: Tokyo → Kanazawa → Kyoto, booked on JR East or JR West online. Koyasan and Osaka are on the cheap Nankai line.'],
+['Beat the crowds','Fushimi Inari, Arashiyama and Kiyomizu-dera before 8:00 are a different place. All three now fall on weekdays.'],
+['Tax-free shopping','Japan has been moving to a refund at departure. Check the current rules, keep receipts and keep purchases in hand luggage.'],
+['Jet lag','Japan is 6 hours ahead of Bucharest in May. Flying east is the harder direction: stay up until about 22:00 on day 1. Day 2 stays in Tokyo, close to the hotel, and Hakone with its early start comes on day 3.'],
+['Timing','Mid-May sits after Golden Week and before the rainy season, which usually starts in early June. Bring a light layer for Koyasan evenings.']
+];
+document.getElementById('knowlist').innerHTML=know.map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');
+document.getElementById('credits').innerHTML=Object.entries(PH).filter(([,v])=>v.p).map(([n,v])=>`<li>${n}: ${esc(v.ca)}, ${esc(v.cl)} · <a href="${v.cp}" target="_blank" rel="noopener">source</a></li>`).join('');
+
+const FX=170,eur=n=>'€'+(Math.round(n/10)*10).toLocaleString('en-GB'),rng=(l,h)=>l===h?eur(l):`${eur(l)}–${eur(h).slice(1)}`;
+const BUD=[
+{g:'Hotels',c:'var(--ind)',hotel:1,rows:[
+ ['Tokyo','Wed 12 → Mon 17 May',5,120,190,'Mid-range double near Shinjuku, Ueno or Ginza.'],
+ ['Kanazawa','Mon 17 → Tue 18 May',1,90,140,'Near the station; you leave in the morning.'],
+ ['Kyoto','Tue 18 → Sat 22 May',4,140,230,'Mid-May is peak season. Near Gion or Kyoto Station.'],
+ ['Koyasan temple stay','Sat 22 → Sun 23 May',1,175,235,'¥30–40k for two, vegetarian dinner and breakfast included.'],
+ ['Osaka, near Namba','Sun 23 → Wed 26 May',3,110,170,'Rapi:t to the airport leaves from Namba.']]},
+{g:'Flights',c:'#4a5563',rows:[
+ ['Bucharest → Tokyo, Kansai (KIX) → Bucharest','One open-jaw ticket, one stop each way, about €800–1,300 each.',1600,2600]]},
+{g:'Trains and transport',c:'#3d7a4f',rows:[
+ ['Airport → Tokyo, Wed 12','Skyliner or Narita Express, ¥2,600–3,100 each.',30,40],
+ ['Hakone day, Fri 14','Hakone Free Pass + Romancecar both ways, about ¥8,500 each.',95,110],
+ ['Tokyo → Kanazawa, Mon 17','Kagayaki Shinkansen, reserved seat, about ¥14,400 each.',165,175],
+ ['Kanazawa → Kyoto, Tue 18','Shinkansen + Thunderbird via Tsuruga, about ¥7,800 each.',90,95],
+ ['Nara, Arashiyama and Koyasan trains','Inari + Nara day, Sagano train, Kyoto → Koyasan, Koyasan → Namba. About ¥8,500 each.',95,105],
+ ['Himeji day, Tue 25','JR Special Rapid both ways, about ¥3,100 each.',35,40],
+ ['Rapi:t to KIX, Wed 26','¥1,450 each.',17,17],
+ ['Metro and buses in the cities','On Suica, about ¥800–1,200 a day each.',140,210],
+ ['Luggage forwarding, twice','Tokyo → Kyoto and Kyoto → Osaka, 2 big bags, ¥2,000–3,000 a bag.',50,70]]},
+{g:'Tickets and sights',c:'#5a3d8a',rows:[
+ ['Sumo, Sat 15','Chair seats ¥5,000–12,000 each; box seats cost more.',60,150],
+ ['teamLab Planets, Thu 13','About ¥4,000 each.',45,55],
+ ['Shibuya Sky, Sun 16','About ¥3,400 each online.',40,45],
+ ['teamLab Botanical Garden, Mon 24','About ¥1,800 each.',20,25],
+ ['Himeji Castle + Koko-en, Tue 25','About ¥2,500 each for visitors, plus ¥310 for the garden.',30,35],
+ ['Hakone Yuryo onsen, Fri 14','About ¥1,700 each.',20,20],
+ ['Sumida River water bus, Thu 13','¥1,200–2,000 each.',15,25],
+ ['Other temples, gardens and towers','Kinkaku-ji, Kiyomizu-dera, Todai-ji, Kenroku-en, Osaka Castle, Umeda Sky and others. About ¥11,000–13,000 each.',130,155]]},
+{g:'Food and drink',c:'var(--red)',rows:[
+ ['Everyday meals, 14 days','Breakfast, lunch, dinner, snacks and coffee, €70–120 a day for two. The temple night includes meals.',980,1680],
+ ['Kaiseki dinner, Fri 21','¥25,000–40,000 for two.',150,235],
+ ['Zauo, Mon 24','About ¥8,000–12,000 for two.',50,70]]},
+{g:'Extras',c:'#7a5206',rows:[
+ ['eSIM for both phones','About 15 days of data.',30,50],
+ ['Travel insurance','Medical cover for two.',40,80]]}];
+BUD.forEach(g=>{g.lo=0;g.hi=0;g.rows.forEach(r=>{const [l,h]=g.hotel?[r[2]*r[3],r[2]*r[4]]:[r[2],r[3]];g.lo+=l;g.hi+=h})});
+const LO=BUD.reduce((a,g)=>a+g.lo,0),HI=BUD.reduce((a,g)=>a+g.hi,0);
+document.getElementById('totals').innerHTML=`<div><b>${rng(LO,HI)}</b><span>Total for two</span></div><div><b>${rng(LO/2,HI/2)}</b><span>Per person</span></div><div><b>${rng(BUD[0].lo,BUD[0].hi)}</b><span>Hotels, 14 nights</span></div><div><b>${rng(LO/15,HI/15)}</b><span>A day for two, flights included</span></div>`;
+document.getElementById('mix').innerHTML=BUD.map(g=>`<div style="flex:${(g.lo+g.hi)/2};background:${g.c}" title="${g.g}: ${rng(g.lo,g.hi)}">${g.g}</div>`).join('');
+document.getElementById('budtables').innerHTML=BUD.map(g=>`<section class="bgrp"><h3><i style="background:${g.c}"></i>${g.g}</h3><div class="tw"><table class="bt">${g.hotel
+ ?`<thead><tr><th>Where</th><th class="hide-s">Dates</th><th class="n">Nights</th><th class="n hide-s">Per night</th><th class="n">Total</th></tr></thead><tbody>${g.rows.map(([w,d,n,l,h,x])=>`<tr><td><b>${w}</b><small>${x}</small><small class="show-s">${d} · ${n} × ${rng(l,h)}</small></td><td class="hide-s">${d}</td><td class="n">${n}</td><td class="n hide-s">${rng(l,h)}</td><td class="n">${rng(n*l,n*h)}</td></tr>`).join('')}</tbody><tfoot><tr><td>All hotels</td><td class="hide-s"></td><td class="n">${g.rows.reduce((a,r)=>a+r[2],0)}</td><td class="hide-s"></td><td class="n">${rng(g.lo,g.hi)}</td></tr></tfoot>`
+ :`<thead><tr><th>What</th><th class="n">For two</th></tr></thead><tbody>${g.rows.map(([w,x,l,h])=>`<tr><td><b>${w}</b><small>${x}</small></td><td class="n">${rng(l,h)}</td></tr>`).join('')}</tbody><tfoot><tr><td>${g.g}</td><td class="n">${rng(g.lo,g.hi)}</td></tr></tfoot>`}</table></div></section>`).join('');
+
+const PAGES=['book','budget','know'],tabs=[...document.querySelectorAll('.links a')];
+const route=e=>{const h=location.hash.slice(1),p=PAGES.includes(h)?h:'trip';
+ document.querySelectorAll('[data-page]').forEach(el=>el.hidden=el.dataset.page!==p);
+ tabs.forEach(a=>a.getAttribute('href')==='#'+p?a.setAttribute('aria-current','page'):a.removeAttribute('aria-current'));
+ if(e&&(PAGES.includes(h)||h==='trip'))scrollTo(0,0)};
+addEventListener('hashchange',route);route();
+}
+</script>
+<script type="module">const h=self.claude?.hot,$=i=>document.getElementById(i),v=e=>/checkbox|radio/.test(e.type)?e.checked:e.value,was={},t={},L=new Promise(r=>addEventListener('DOMContentLoaded',r)).then(()=>document.querySelectorAll('input,textarea,select').forEach(e=>{if(/^[cr]|-o/.test(e.type)||!/[^a-z](file|select-m.*|pass(wd|words?|code|phrase|port)?|pwd|[a-z]*(secret|token)|(api|private)[\W_]*keys?|cc(n.*)?|(credit|debit)?card(n.*)?|cv[vc]|security[\W_]*(code|num.*)|ssn|iban|pin(code)?|t?otp|(account|routing)[\W_]*n(um(ber)?|o)|one-time)[^a-z]/i.test(['',e.type,e.id,e.name,e.autocomplete,e.ariaLabel,e.placeholder,e.labels?.[0]?.textContent,''].join().replace(/[A-Z]+/g,c=>' '+c)))was[e.id]=v(e)}));let n=0;for(const x of['keydown','pointerdown'])addEventListener(x,e=>e.isTrusted&&(n=0),true);addEventListener('input',e=>{t[e.target.id]=1;h?.snapshot(()=>({_:Object.keys(t).filter(i=>i in was&&$(i)).map(i=>[i,was[i],v($(i))]),n:n+1}))},true);h?.ready(async d=>{await L;if((n=d.n|0)<9)d._?.forEach(([i,a,b])=>{const e=$(i),c=e&&v(e);if(e&&was[i]===a&&c!==b)if(b===!!b)e.click();else if(e.value=b,e.value!==b)e.value=c;else for(const x of['input','change'])e.dispatchEvent(new Event(x,{bubbles:true}))})})</script>
+</body>
+</html>
