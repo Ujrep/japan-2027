@@ -172,7 +172,7 @@ footer{font-size:14px;color:var(--mute)}
   <div class="prog"><div id="bar" style="width:0"></div></div>
   <div class="chk" id="chk"></div>
   <h2 class="stay-h" id="stay">Where to stay</h2>
-  <p class="lede">Booking.com picks rated 9 or higher, with cleanliness 9.4 or higher and larger rooms than usual for Japan. Prices are totals for two for the whole stay, as listed on 21 Dec 2026 for your dates; they will move. In Hakone every pick has its own open-air bath in the room, so the tattoo is not a problem. On Koyasan, check the room has its own bathroom before you book.</p>
+  <p class="lede">Booking.com picks rated 9 or higher, with high cleanliness scores and larger rooms than usual for Japan, in the same neighbourhoods as the group offer and close to its prices. Prices are totals for two for the whole stay, as listed on 21 Dec 2026 for your dates; they will move. In Hakone every pick has its own open-air bath in the room, so the tattoo is not a problem. On Koyasan, check the room has its own bathroom before you book.</p>
   <div class="stays" id="stays"></div>
 </div></section>
 
@@ -209,7 +209,7 @@ const days=[
 {d:20,w:'Thu',b:'Kyoto',t:'Arashiyama + Kinkaku-ji',c:1,l:['Bamboo grove by 7:30, then Tenryu-ji.','Sagano Romantic Train, with the Hozugawa river boat if you want the full loop.','Iwatayama Monkey Park.','Kinkaku-ji in the afternoon.'],tip:'<b>Moved from Sunday.</b> Arashiyama on a weekend is shoulder to shoulder. Sagano Train tickets open one month ahead.'},
 {d:21,w:'Fri',b:'Kyoto',t:'Kyoto East',c:1,l:['Kiyomizu-dera at opening, then down through Sannenzaka and Ninenzaka.','Nanzen-ji and its brick aqueduct.','Philosopher\'s Path; Eikan-do if you have time (it is best known for autumn leaves).','Farewell-to-Kyoto kaiseki dinner.'],tip:'<b>Tonight:</b> ask the front desk to forward your big bags to the Osaka hotel for 23 May. Take an overnight bag to Koyasan.'},
 {d:22,w:'Sat',b:'Travel',t:'Kyoto → Koyasan',c:1,opt:1},
-{d:23,w:'Sun',b:'Travel',t:'Koyasan → Osaka',c:1,l:['Morning prayers at the temple, breakfast, last walk through Okunoin.','Cable car down, then the Nankai line straight to Namba, about 1 h 45 min. No change of trains in between.','Check in; your bags should be waiting.','Kuromon Market, then Dotonbori at night.'],tip:'Stay around Namba: the airport train leaves from there and the food streets are on the doorstep.'},
+{d:23,w:'Sun',b:'Travel',t:'Koyasan → Osaka',c:1,l:['Morning prayers at the temple, breakfast, last walk through Okunoin.','Cable car down, then the Nankai line straight to Namba, about 1 h 45 min. No change of trains in between.','Check in; your bags should be waiting.','Kuromon Market, then Dotonbori at night.'],tip:'Stay around Shinsaibashi: one stop from Namba, where the airport train leaves.'},
 {d:24,w:'Mon',b:'Osaka',t:'Osaka highlights',c:1,l:['Osaka Castle in the morning, while it is quiet.','Shinsekai and Tsutenkaku tower in the afternoon; kushikatsu for a snack.','Dinner at Zauo (catch your own fish), then teamLab Botanical Garden after dark.'],tip:'<b>Moved from Saturday</b>, and a Monday suits Osaka Castle. Check teamLab Botanical Garden is open that evening.'},
 {d:25,w:'Tue',b:'Osaka',t:'Himeji Castle + Umeda',c:1,l:['JR Special Rapid from Osaka station to Himeji, about 1 h. Leave around 8:15.','Himeji Castle at its 9:00 opening, before the tour groups; allow 2 h for the climb through the keep.','Koko-en, the gardens right beside the castle.','Back in Osaka by mid-afternoon. The train arrives at Osaka station, which is Umeda: last shopping, Don Quijote, souvenirs.','Umeda Sky Building at sunset, then a last street-food dinner around Dotonbori.'],tip:'<b>Himeji is not in Osaka:</b> it is about 90 km west, so it is a half-day trip. The Shinkansen from Shin-Osaka takes 30 min if you want to save time. Pack tax-free purchases in your carry-on tonight.'},
 {d:26,w:'Wed',b:'Osaka',t:'Fly home from KIX',l:['Relaxed checkout.','Nankai Rapi:t from Namba to Kansai Airport, about 40 min.'],tip:'Allow time for the tax-free check at customs before security.'}
@@ -220,8 +220,8 @@ document.getElementById('daylist').innerHTML=days.map((x,i)=>`<article class="da
 const book=[
 ['flight','Flights: Bucharest → Tokyo, Kansai (KIX) → Bucharest','2027-01-31','by','Search it as one open-jaw ticket. One stop each way (Istanbul, Doha, Dubai or a European hub); make sure you land in Tokyo around 19:00 on 12 May and fly home from KIX on 25 May.'],
 ['kyoto','Kyoto hotel (4 nights, 17–21 May)','2027-01-31','by','Mid-May is busy, so Kyoto goes first.'],
-['tokyo','Tokyo hotel (4 nights, 12–16 May)','2027-02-28','by','Pick one with free cancellation.'],
-['osaka','Osaka hotel near Namba (3 nights, 22–25 May)','2027-02-28','by','Near Namba for the Rapi:t to the airport.'],
+['tokyo','Tokyo hotel in Asakusa (4 nights, 12–16 May)','2027-02-28','by','Pick one with free cancellation.'],
+['osaka','Osaka hotel in Shinsaibashi (3 nights, 22–25 May)','2027-02-28','by','One subway stop from Nankai Namba, for the Rapi:t to the airport.'],
 ['hakone','Hakone ryokan, Sun 16 May, dinner and breakfast','2027-01-31','by','The good ones fill early. A room with its own open-air bath is worth it if the budget allows.'],
 ['koya','Koyasan temple stay, Fri 21 May','2027-02-21','by','About 3 months ahead; weekends fill first.'],
 ['kaiseki','Kaiseki dinner, Thu 20 May','2027-03-20','by','2 months ahead for the best places.'],
@@ -252,30 +252,27 @@ chk.addEventListener('change',e=>{const k=e.target.id.slice(2);st[k]=e.target.ch
 upd();
 
 const STAY=[
-['Tokyo','Wed 12 → Sun 16 May · 4 nights','2027-05-12','2027-05-16','Shinjuku is best: the Romancecar to Hakone leaves from Shinjuku station.',[
- ['Hotel Matsunoi Shurin','hoterusong-nojing-jiu-lin',9.5,9.7,'Deluxe Double, 26 m²',826,'Hyakunin-cho, by Shin-Okubo station, one stop from Shinjuku',1],
- ['Real Okubo Apartment Hotel','riaruda-jiu-bao-apartment',9.3,9.5,'Apartment, 35 m², with a kitchen',947,'Okubo, a 15-minute walk to Shinjuku'],
- ['Hotel Groove Shinjuku','groove-shinjuku-a-parkroyal',9.1,9.5,'Deluxe King, 25 m² (Premier King, 32 m², about €2,050)',1708,'Kabukicho, 5 minutes from Shinjuku station'],
- ['Keio Plaza Hotel Premier Grand','keio-plaza-tokyo-premier-grand',9.4,9.7,'Club floor Superior King, 34 m², lounge access',2148,'West Shinjuku, next to the station. The splurge.']]],
+['Tokyo','Wed 12 → Sun 16 May · 4 nights','2027-05-12','2027-05-16','Asakusa, like the offer\'s Yuuntei Asakusa. Skyliner from Narita to Ueno is 10 minutes away; for the Romancecar to Hakone allow 30 minutes to Shinjuku.',[
+ ['KOKO Hotel Residence Asakusa Kappabashi','koko-residence-qian-cao-katupaqiao',9.0,9.3,'Standard Room, 27 m², with a small kitchen',613,'Nishi-Asakusa, by Kappabashi kitchen street, 10 minutes\' walk to Senso-ji',1],
+ ['Apartment Hotel 11 Asakusa 1','apartment-11-asakusa-1',9.0,9.4,'Queen Room, 41 m² (Double, 25 m², €598)',684,'Asakusa 5-chome, 10 minutes\' walk north of Senso-ji'],
+ ['KAIKA Tokyo by The Share Hotels','the-share-hotels-kaika-tokyo',9.0,9.4,'Twin, 30 m²',607,'Honjo, just across the Sumida river, 15 minutes\' walk to Senso-ji']]],
 ['Hakone','Sun 16 → Mon 17 May · 1 night','2027-05-16','2027-05-17','Prices are with dinner and breakfast, in rooms with their own open-air bath.',[
  ['Tsukino Yado Sara','hakone-tsukino-yado-sara',9.0,9.4,'Twin with open-air bath, 36 m²',436,'Hakone-Yumoto, near the station: easy start to Kyoto on Monday',1],
  ['Mizunoto','hakone-kowakudani-onsen-mizunoto',9.1,9.5,'Japanese-Western room with open-air bath, 35 m²',465,'Kowakudani, halfway up the mountain'],
  ['Hakone Ashinoko Hanaori','hakone-ashinoko-hanaori',9.1,9.5,'Standard room with open-air bath, 32 m²',586,'Togendai on Lake Ashi, where the ropeway ends'],
  ['Suiun','qiang-luo-wen-quan-xue-yue-hua-bie-di-cui-yun',9.5,9.8,'Twin with tatami area and open-air bath, 38 m²',609,'Gora, on the mountain train line']]],
-['Kyoto','Mon 17 → Fri 21 May · 4 nights','2027-05-17','2027-05-21','Stay near Gion or the river: most days start or end there.',[
- ['Tassel Hotel Sanjo Shirakawa','tassel-hotel-sanjo-shirakawa',9.2,9.6,'Large Twin, 36 m² (Superior Twin, 25 m², €482)',826,'Higashiyama, a 10-minute walk to Gion',1],
- ['Kyo no yado en','jing-nosu-en-jing-du-shi',9.4,9.7,'One-bedroom apartment, 29 m²',522,'Gojo, a 10-minute walk to Kiyomizu-dera'],
- ['Hotel Traveltine Kyoto Kiyamachi','hoterutoraberuteinjing-du-mu-wu-ting',9.3,9.5,'Premier Twin, 28 m² (Superior Twin, 25 m², €529)',784,'Kiyamachi, by Pontocho and the river'],
- ['Gion Elite Terrace','gion-elite-terrace',9.3,9.6,'Family Twin, 34 m²',1028,'Higashiyama, near Yasaka Shrine'],
- ['Hotel Gion Ichirin','gion-ichirin',9.6,9.8,'Standard Double, 30 m²',1446,'In Gion itself. The splurge.']]],
+['Kyoto','Mon 17 → Fri 21 May · 4 nights','2027-05-17','2027-05-21','Gion and Higashiyama, like the offer\'s Sasarindou (8.3, about €90 a night).',[
+ ['Tassel Hotel Sanjo Shirakawa','tassel-hotel-sanjo-shirakawa',9.2,9.6,'Superior Twin, 25 m² (Large Twin, 36 m², €826)',482,'Higashiyama, a 10-minute walk to Gion',1],
+ ['&zen Kyoto Gion','and-zen-kyoto-gion',9.3,9.5,'Room for up to 4, 26 m²',507,'Shinmonzen street, in Gion'],
+ ['Kyo no yado en','jing-nosu-en-jing-du-shi',9.4,9.7,'One-bedroom apartment, 29 m²',522,'Gojo, a 10-minute walk to Kiyomizu-dera']]],
 ['Koyasan','Fri 21 → Sat 22 May · 1 night','2027-05-21','2027-05-22','Temple lodgings; prices include the vegetarian dinner and breakfast.',[
  ['Yochiin','yochiin',9.2,9.4,'Deluxe Twin, 35 m²',568,'Central Koyasan',1],
  ['Rengejoin (Sanadabo)','renjejoin',9.1,9.4,'Junior Suite, 44–55 m²',649,'East end, near the Okunoin bus stops'],
  ['Fudoin','su-fang-bu-dong-yuan',9.5,9.6,'Deluxe room in the garden annex, 40 m²',846,'Central Koyasan']]],
-['Osaka','Sat 22 → Tue 25 May · 3 nights','2027-05-22','2027-05-25','Next to Nankai Namba station, for the Koyasan train in and the Rapi:t to the airport.',[
- ['Fraser Residence Nankai Osaka','fraser-residence-nankai-osaka',9.2,9.5,'Deluxe one-bedroom apartment, 40 m², breakfast included',584,'Namba, 3 minutes from Nankai Namba',1],
- ['Hotel Royal Classic Osaka','royal-classic-osaka',9.2,9.5,'Standard Twin, 30 m²',670,'Namba, opposite Nankai Namba'],
- ['Centara Grand Hotel Osaka','centara-grand-osaka',9.1,9.5,'Deluxe Twin, 27 m²',617,'Next to Namba Parks and Nankai Namba']]]];
+['Osaka','Sat 22 → Tue 25 May · 3 nights','2027-05-22','2027-05-25','Shinsaibashi, between the offer\'s Granbell Osaka (8.4, small rooms) and Namba. Nankai Namba, for Koyasan and the airport, is one subway stop away.',[
+ ['Hotel The Grandee Shinsaibashi Namba','hotel-the-grandee-shinsaibashi',9.2,9.6,'Deluxe Twin, 45 m²',420,'Higashi-Shinsaibashi, 5 minutes from Dotonbori',1],
+ ['Apartment Hotel 11 Shinsaibashi Amemura 2','apartment-11-shinsaibashi-amemura-2',9.0,9.5,'Queen Room, 30 m²',403,'Amerikamura, west Shinsaibashi'],
+ ['The Peak Shinsaibashi Elite','the-peak-shinsaibashi-elite',9.2,9.6,'Double or Twin, 25 m² (only 28 reviews so far)',300,'Shimanouchi, between Shinsaibashi and Dotonbori']]]];
 const nts=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
 document.getElementById('stays').innerHTML=STAY.map(([c,when,ci,co,note,hs])=>`<section><h3>${c}<span>${when}</span></h3><p class="snote">${note}</p><div class="hl3">${hs.map(([n,sl,sc,cl,room,p,area,pick])=>`<a class="hcard" href="https://www.booking.com/hotel/jp/${sl}.en-gb.html?checkin=${ci}&checkout=${co}&group_adults=2&no_rooms=1&selected_currency=EUR" target="_blank" rel="noopener"><b>${n}${pick?'<span class="bv">Best value</span>':''}</b><span class="sc">${sc.toFixed(1)}</span><span class="sc c">Clean ${cl.toFixed(1)}</span><small>${room}</small><small>${area}</small><span class="pr">€${p.toLocaleString('en-GB')} <i>for ${nts(ci,co)} night${nts(ci,co)>1?'s':''} · about €${Math.round(p/nts(ci,co))} a night</i></span></a>`).join('')}</div></section>`).join('');
 
@@ -295,11 +292,11 @@ document.getElementById('credits').innerHTML=Object.entries(PH).filter(([,v])=>v
 const FX=170,eur=n=>'€'+(Math.round(n/10)*10).toLocaleString('en-GB'),rng=(l,h)=>l===h?eur(l):`${eur(l)}–${eur(h).slice(1)}`;
 const BUD=[
 {g:'Hotels',c:'var(--ind)',hotel:1,rows:[
- ['Tokyo','Wed 12 → Sun 16 May',4,205,425,'Shinjuku. From Hotel Matsunoi Shurin to Hotel Groove Shinjuku; see Where to stay.'],
+ ['Tokyo','Wed 12 → Sun 16 May',4,150,175,'Asakusa, 27–41 m² rooms; see Where to stay.'],
  ['Hakone ryokan','Sun 16 → Mon 17 May',1,435,610,'Room with its own open-air bath; kaiseki dinner and breakfast included.'],
- ['Kyoto','Mon 17 → Fri 21 May',4,130,260,'Near Gion. From Kyo no yado en to Gion Elite Terrace.'],
+ ['Kyoto','Mon 17 → Fri 21 May',4,120,135,'Gion and Higashiyama, 25–29 m² rooms.'],
  ['Koyasan temple stay','Fri 21 → Sat 22 May',1,570,650,'Larger room, vegetarian dinner and breakfast included.'],
- ['Osaka, near Namba','Sat 22 → Tue 25 May',3,195,225,'Next to Nankai Namba for the Rapi:t to the airport.']]},
+ ['Osaka, Shinsaibashi','Sat 22 → Tue 25 May',3,100,140,'25–45 m² rooms, one stop from Nankai Namba.']]},
 {g:'Flights',c:'#4a5563',rows:[
  ['Bucharest → Tokyo, Kansai (KIX) → Bucharest','One open-jaw ticket, one stop each way, about €800–1,300 each.',1600,2600]]},
 {g:'Trains and transport',c:'#3d7a4f',rows:[
