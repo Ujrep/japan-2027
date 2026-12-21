@@ -8,11 +8,12 @@ def xy(lon, lat): return round(mx(lon) + OX, 1), round(my(lat), 1)
 def ixy(lon, lat): return round(IX + (mx(lon) - mx(ILON)) * S, 1), round(IY + (my(lat) - my(ILAT)) * S, 1)
 N = {"tokyo":(139.767,35.681),"kyoto":(135.758,34.985),"osaka":(135.501,34.666),"koyasan":(135.586,34.213),
      "nara":(135.805,34.685),"himeji":(134.691,34.827),"kix":(135.244,34.434),"hakone":(139.02,35.23)}
-L = {"tokaido":[N["tokyo"],(139.617,35.507),(139.155,35.256),(138.911,35.126),(138.389,34.972),(137.734,34.704),(137.382,34.763),(136.881,35.171),(136.686,35.316),(136.290,35.314),(136.02,35.05),N["kyoto"]],
+L = {"odakyu":[N["tokyo"],(139.445,35.54),(139.36,35.44),(139.155,35.256),N["hakone"]],
+     "tokaido":[(139.155,35.256),(138.911,35.126),(138.389,34.972),(137.734,34.704),(137.382,34.763),(136.881,35.171),(136.686,35.316),(136.290,35.314),(136.02,35.05),N["kyoto"]],
      "kyo":[N["kyoto"],(135.62,34.84),N["osaka"]],
      "nankai":[N["osaka"],(135.52,34.5),(135.6,34.32),N["koyasan"]]}
-TRIPS = [("tokyo","hakone"),("kyoto","nara"),("osaka","himeji"),("osaka","kix")]
-COL = {"tokaido":"var(--ind)","kyo":"#3d7a4f","nankai":"var(--red)"}
+TRIPS = [("kyoto","nara"),("osaka","himeji"),("osaka","kix")]
+COL = {"odakyu":"var(--gold)","tokaido":"var(--ind)","kyo":"#3d7a4f","nankai":"var(--red)"}
 def smooth(pts):
     if len(pts) < 3: return "M" + " L".join(f"{x} {y}" for x, y in pts)
     d = f"M{pts[0][0]} {pts[0][1]}"
@@ -48,17 +49,17 @@ def at(f, k, dx, dy): x, y = f(*N[k]); return x + dx, y + dy
 fx, fy = xy(138.727, 35.361)
 ins = f"translate({IX} {IY}) scale({S}) translate({-mx(ILON):.2f} {-my(ILAT):.2f})"
 bx0, by0 = xy(ILON, ILAT); bx1, by1 = xy(ILON1, ILAT1)
-legend = [("var(--ind)","Tokaido Shinkansen","Tokyo → Kyoto"),
+legend = [("var(--gold)","Odakyu Romancecar","Tokyo → Hakone"),("var(--ind)","Tokaido Shinkansen","Odawara → Kyoto"),
           ("#3d7a4f","Local trains","Kyoto → Osaka"),("var(--red)","Nankai Koya line","Osaka ↔ Koyasan")]
-LX, LY = OX + 418, 433
-leg = f'<g class="legend"><rect x="{LX}" y="{LY}" width="272" height="73" rx="10"/>'
+LX, LY = OX + 418, 418
+leg = f'<g class="legend"><rect x="{LX}" y="{LY}" width="272" height="88" rx="10"/>'
 for i, (c, a, b) in enumerate(legend):
     y = LY + 16 + i * 15
     leg += f'<path d="M{LX+12} {y} H{LX+34}" stroke="{c}" stroke-width="5" stroke-linecap="round"/><text x="{LX+42}" y="{y+4}" class="lt">{a}<tspan class="ls"> · {b}</tspan></text>'
-y = LY + 16 + 3 * 15
+y = LY + 16 + 4 * 15
 leg += f'<path d="M{LX+12} {y} H{LX+34}" class="trip"/><text x="{LX+42}" y="{y+4}" class="lt">Day trip or airport</text></g>'
 
-SVG = f'''<div class="mapwrap" tabindex="0" aria-label="Route map, scrolls sideways on small screens"><svg class="route" viewBox="0 0 1072 513" role="img" aria-label="Map of central Japan with the route: Tokyo to Kyoto by Tokaido Shinkansen, Kyoto to Koyasan via Osaka, Koyasan to Osaka, then home from Kansai Airport. Day trips to Hakone, Nara and Himeji. A close-up of the Kansai area sits on the left.">
+SVG = f'''<div class="mapwrap" tabindex="0" aria-label="Route map, scrolls sideways on small screens"><svg class="route" viewBox="0 0 1072 513" role="img" aria-label="Map of central Japan with the route: Tokyo to Hakone by Romancecar, Odawara to Kyoto by Tokaido Shinkansen, Kyoto to Koyasan via Osaka, Koyasan to Osaka, then home from Kansai Airport. Day trips to Nara and Himeji. A close-up of the Kansai area sits on the left.">
   <defs>
     <linearGradient id="seag" x1="0" y1="0" x2="0" y2="1"><stop offset="0" class="sea1"/><stop offset="1" class="sea2"/></linearGradient>
     <filter id="lsh" x="-5%" y="-5%" width="110%" height="110%"><feDropShadow dx="0" dy="2" stdDeviation="2.5" flood-opacity=".18"/></filter>
@@ -76,8 +77,8 @@ SVG = f'''<div class="mapwrap" tabindex="0" aria-label="Route map, scrolls sidew
     <text class="hl" x="{fx+14}" y="{fy+5}">Mt Fuji</text>
     <g fill="none" stroke-linecap="round" stroke-linejoin="round">{lines(xy)}</g>
     {leg}
-    {node("tokyo", xy, 10, pill(*at(xy,"tokyo",-14,-58), "Tokyo", "Days 1–5 · 5 nights", "end"))}
-    {node("hakone", xy, 6, pill(*at(xy,"hakone",-12,4), "Hakone", "Day 3 · day trip", "end", False), False)}
+    {node("tokyo", xy, 10, pill(*at(xy,"tokyo",-14,-58), "Tokyo", "Days 1–4 · 4 nights", "end"))}
+    {node("hakone", xy, 8, pill(*at(xy,"hakone",-14,6), "Hakone", "Day 5 · 1 night", "end"))}
     {"".join(node(k, xy, 5, "", False) for k in ("kyoto","osaka","koyasan","nara","himeji","kix"))}
     <text class="hl" x="{bx0+4}" y="{by1+16}">Kansai, see close-up</text>
   </g>

@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>Japan May 2027</title>
-<meta name="claude:search" content="A day-by-day travel itinerary for a 14-day trip through Japan: Tokyo, Kyoto, a temple night on Koyasan and Osaka, with day trips to Hakone, Nara and Himeji Castle. Each day lists plans, timing tips and what to book, with a booking checklist you can tick off and a budget summary. Looks like an illustrated rail route map above a stack of day cards, in white, indigo and torii red.">
+<meta name="claude:search" content="A day-by-day travel itinerary for a 14-day trip through Japan: Tokyo, a ryokan night in Hakone, Kyoto, a temple night on Koyasan and Osaka, with day trips to Nara and Himeji Castle. Each day lists plans, timing tips and what to book, with a booking checklist you can tick off and a budget summary. Looks like an illustrated rail route map above a stack of day cards, in white, indigo and torii red.">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Zen+Kaku+Gothic+New:wght@500;700;900&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
@@ -105,7 +105,7 @@ footer{font-size:14px;color:var(--mute)}
 <div data-page="trip">
 <header class="band"><div class="wrap">
   <h1>Japan, 12–25 May 2027</h1>
-  <p class="lede">14 days, 13 nights, two people, flying from Bucharest, no JR Pass. Tokyo → Kyoto → a night on Koyasan → Osaka, flying home from Kansai Airport (KIX).</p>
+  <p class="lede">14 days, 13 nights, two people, flying from Bucharest, no JR Pass. Tokyo → a ryokan night in Hakone → Kyoto → a night on Koyasan → Osaka, flying home from Kansai Airport (KIX).</p>
   <svg class="route" viewBox="0 0 700 360" role="img" aria-label="Route map: Tokyo to Kanazawa by Hokuriku Shinkansen, Kanazawa to Kyoto via Tsuruga, Kyoto to Koyasan, Koyasan to Osaka, then home from Kansai Airport, with day trips to Hakone, Nara and Himeji">
     <defs><linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="var(--soft)"/><stop offset="1" stop-color="var(--bg)"/></linearGradient></defs>
     <path d="M470 360 l44 -66 l14 14 l12 -18 l46 70z" fill="var(--soft)"/>
@@ -137,7 +137,8 @@ footer{font-size:14px;color:var(--mute)}
     <text class="sub" x="290" y="140" style="fill:var(--gold)">via Tsuruga</text>
   </svg>
   <div class="nights" aria-label="Nights by city">
-    <div style="flex:5;background:var(--ind)">Tokyo<span>12–17 May · 5</span></div>
+    <div style="flex:4;background:var(--ind)">Tokyo<span>12–16 May · 4</span></div>
+    <div style="flex:1.4;background:#13505d">Hakone<span>1</span></div>
     <div style="flex:4;background:#5a3d8a">Kyoto<span>17–21 May · 4</span></div>
     <div style="flex:1.4;background:#3d7a4f">Koyasan<span>1</span></div>
     <div style="flex:3;background:var(--red)">Osaka<span>22–25 May · 3</span></div>
@@ -176,7 +177,7 @@ footer{font-size:14px;color:var(--mute)}
   <details class="credits"><summary>Photo credits</summary><p>Photos from Wikimedia Commons, used under their free licences. Each links to its source page.</p><ul id="credits"></ul></details>
 </div></section>
 
-<footer class="band"><div class="wrap">Itinerary for 12–25 May 2027 · 5 Tokyo · 4 Kyoto · 1 Koyasan · 3 Osaka</div></footer>
+<footer class="band"><div class="wrap">Itinerary for 12–25 May 2027 · 4 Tokyo · 1 Hakone · 4 Kyoto · 1 Koyasan · 3 Osaka</div></footer>
 
 <script>
 {
@@ -204,15 +205,17 @@ document.getElementById('daylist').innerHTML=days.map((x,i)=>`<article class="da
 const book=[
 ['flight','Flights: Bucharest → Tokyo, Kansai (KIX) → Bucharest','2027-01-31','by','Search it as one open-jaw ticket. One stop each way (Istanbul, Doha, Dubai or a European hub); make sure you land in Tokyo around 19:00 on 12 May and fly home from KIX on 25 May.'],
 ['kyoto','Kyoto hotel (4 nights, 17–21 May)','2027-01-31','by','Mid-May is busy, so Kyoto goes first.'],
-['tokyo','Tokyo hotel (5 nights)','2027-02-28','by','Pick one with free cancellation.'],
+['tokyo','Tokyo hotel (4 nights, 12–16 May)','2027-02-28','by','Pick one with free cancellation.'],
 ['osaka','Osaka hotel near Namba (3 nights, 22–25 May)','2027-02-28','by','Near Namba for the Rapi:t to the airport.'],
+['hakone','Hakone ryokan, Sun 16 May, dinner and breakfast','2027-01-31','by','The good ones fill early. A room with its own open-air bath is worth it if the budget allows.'],
 ['koya','Koyasan temple stay, Fri 21 May','2027-02-21','by','About 3 months ahead; weekends fill first.'],
 ['kaiseki','Kaiseki dinner, Thu 20 May','2027-03-20','by','2 months ahead for the best places.'],
 ['sumo','Sumo tickets, Sat 15 May','2027-04-03','opens','Sales usually open in early April and good seats go within hours. Confirm the 2027 date in February.'],
 ['ninja','Ninja Restaurant (backup for sumo)','2027-04-10','by','Only if you got no sumo tickets.'],
 ['tlp','teamLab Planets, Thu 13 May','2027-04-13','by','About a month ahead.'],
-['shinkansen','Tokyo → Kyoto Shinkansen (Nozomi), Mon 17 May','2027-04-17','opens','Seats open one month ahead on smartEX (JR Central). Pick seat E on the right for Mt Fuji.'],
-['sky','Shibuya Sky sunset slot, Sun 16 May','2027-04-18','opens','Tickets open 4 weeks ahead; sunset slots sell out the same day.'],
+['romance','Romancecar to Hakone, Sun 16 May','2027-04-16','opens','Seats open one month ahead on Odakyu online; Sunday mornings sell out. Buy the 2-day Hakone Free Pass at the same time.'],
+['shinkansen','Odawara → Kyoto Shinkansen (Hikari), Mon 17 May','2027-04-17','opens','Seats open one month ahead on smartEX (JR Central). Pick seat E on the right for Mt Fuji.'],
+['sky','Shibuya Sky sunset slot, Fri 14 May','2027-04-16','opens','Tickets open 4 weeks ahead; sunset slots sell out the same day.'],
 ['sagano','Sagano Romantic Train, Wed 19 May','2027-04-19','opens','Seats open one month ahead.'],
 ['tlb','teamLab Botanical Garden Osaka, Sun 23 May','2027-04-23','by','About a month ahead.'],
 ['zauo','Zauo Osaka, Sun 23 May','2027-04-23','by','About a month ahead.'],
@@ -234,12 +237,12 @@ chk.addEventListener('change',e=>{const k=e.target.id.slice(2);st[k]=e.target.ch
 upd();
 
 const know=[
-['Forward your luggage twice','Takkyubin from the hotel desk, about ¥2,000–3,000 a bag. Tokyo → Kyoto on day 5, Kyoto → Osaka on day 9, so you only carry a day bag on the Shinkansen and to Koyasan.'],
+['Forward your luggage twice','Takkyubin from the hotel desk, about ¥2,000–3,000 a bag. Tokyo → Kyoto on day 4, Kyoto → Osaka on day 9, so you only carry a day bag to Hakone and Koyasan.'],
 ['Pay with Suica','Add it to Apple Wallet. It works on trains, metro and buses in every city here, and at convenience stores.'],
-['Trains without a JR Pass','Only one long journey: Tokyo → Kyoto on the Nozomi, booked on smartEX. Koyasan and Osaka are on the cheap Nankai line.'],
+['Trains without a JR Pass','Only one long journey: Odawara → Kyoto on the Hikari, booked on smartEX. Hakone is on the private Odakyu line. Koyasan and Osaka are on the cheap Nankai line.'],
 ['Beat the crowds','Fushimi Inari, Arashiyama and Kiyomizu-dera before 8:00 are a different place. All three now fall on weekdays.'],
 ['Tax-free shopping','Japan has been moving to a refund at departure. Check the current rules, keep receipts and keep purchases in hand luggage.'],
-['Jet lag','Japan is 6 hours ahead of Bucharest in May. Flying east is the harder direction: stay up until about 22:00 on day 1. Day 2 stays in Tokyo, close to the hotel, and Hakone with its early start comes on day 3.'],
+['Jet lag','Japan is 6 hours ahead of Bucharest in May. Flying east is the harder direction: stay up until about 22:00 on day 1. Day 2 stays in Tokyo, close to the hotel.'],
 ['Timing','Mid-May sits after Golden Week and before the rainy season, which usually starts in early June. Bring a light layer for Koyasan evenings.']
 ];
 document.getElementById('knowlist').innerHTML=know.map(([h,p])=>`<div><h3>${h}</h3><p>${p}</p></div>`).join('');
@@ -248,7 +251,8 @@ document.getElementById('credits').innerHTML=Object.entries(PH).filter(([,v])=>v
 const FX=170,eur=n=>'€'+(Math.round(n/10)*10).toLocaleString('en-GB'),rng=(l,h)=>l===h?eur(l):`${eur(l)}–${eur(h).slice(1)}`;
 const BUD=[
 {g:'Hotels',c:'var(--ind)',hotel:1,rows:[
- ['Tokyo','Wed 12 → Mon 17 May',5,120,190,'Mid-range double near Shinjuku, Ueno or Ginza.'],
+ ['Tokyo','Wed 12 → Sun 16 May',4,120,190,'Mid-range double near Shinjuku (handy for the Romancecar), Ueno or Ginza.'],
+ ['Hakone ryokan','Sun 16 → Mon 17 May',1,265,470,'¥45–80k for two, onsen, kaiseki dinner and breakfast included.'],
  ['Kyoto','Mon 17 → Fri 21 May',4,140,230,'Mid-May is peak season. Near Gion or Kyoto Station.'],
  ['Koyasan temple stay','Fri 21 → Sat 22 May',1,175,235,'¥30–40k for two, vegetarian dinner and breakfast included.'],
  ['Osaka, near Namba','Sat 22 → Tue 25 May',3,110,170,'Rapi:t to the airport leaves from Namba.']]},
@@ -256,8 +260,8 @@ const BUD=[
  ['Bucharest → Tokyo, Kansai (KIX) → Bucharest','One open-jaw ticket, one stop each way, about €800–1,300 each.',1600,2600]]},
 {g:'Trains and transport',c:'#3d7a4f',rows:[
  ['Airport → Tokyo, Wed 12','Skyliner or Narita Express, ¥2,600–3,100 each.',30,40],
- ['Hakone day, Fri 14','Hakone Free Pass + Romancecar both ways, about ¥8,500 each.',95,110],
- ['Tokyo → Kyoto, Mon 17','Nozomi Shinkansen, reserved seat, about ¥14,200 each.',165,170],
+ ['Tokyo → Hakone, Sun 16','Romancecar + 2-day Hakone Free Pass, about ¥7,300 each.',85,90],
+ ['Hakone → Kyoto, Mon 17','To Odawara, then the Hikari Shinkansen with a reserved seat, about ¥12,700 each.',150,155],
  ['Nara, Arashiyama and Koyasan trains','Inari + Nara day, Sagano train, Kyoto → Koyasan, Koyasan → Namba. About ¥8,500 each.',95,105],
  ['Himeji day, Mon 24','JR Special Rapid both ways, about ¥3,100 each.',35,40],
  ['Rapi:t to KIX, Tue 25','¥1,450 each.',17,17],
@@ -266,14 +270,13 @@ const BUD=[
 {g:'Tickets and sights',c:'#5a3d8a',rows:[
  ['Sumo, Sat 15','Chair seats ¥5,000–12,000 each; box seats cost more.',60,150],
  ['teamLab Planets, Thu 13','About ¥4,000 each.',45,55],
- ['Shibuya Sky, Sun 16','About ¥3,400 each online.',40,45],
+ ['Shibuya Sky, Fri 14','About ¥3,400 each online.',40,45],
  ['teamLab Botanical Garden, Sun 23','About ¥1,800 each.',20,25],
  ['Himeji Castle + Koko-en, Mon 24','About ¥2,500 each for visitors, plus ¥310 for the garden.',30,35],
- ['Hakone Yuryo onsen, Fri 14','About ¥1,700 each.',20,20],
  ['Sumida River water bus, Thu 13','¥1,200–2,000 each.',15,25],
  ['Other temples, gardens and towers','Kinkaku-ji, Kiyomizu-dera, Todai-ji, Osaka Castle, Umeda Sky and others. About ¥10,500–12,500 each.',125,150]]},
 {g:'Food and drink',c:'var(--red)',rows:[
- ['Everyday meals, 13 days','Breakfast, lunch, dinner, snacks and coffee, €70–120 a day for two. The temple night includes meals.',910,1560],
+ ['Everyday meals, 12 days','Breakfast, lunch, dinner, snacks and coffee, €70–120 a day for two. The ryokan and temple nights include dinner and breakfast.',840,1440],
  ['Kaiseki dinner, Thu 20','¥25,000–40,000 for two.',150,235],
  ['Zauo, Sun 23','About ¥8,000–12,000 for two.',50,70]]},
 {g:'Extras',c:'#7a5206',rows:[
