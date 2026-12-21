@@ -56,6 +56,18 @@ svg.route{width:100%;height:auto;display:block;margin-top:20px;max-height:70vh}
 .book{background:var(--indbg);color:#fff}
 .book h2{color:#fff}
 .book .lede{color:#cdd6f3}
+.stay-h{margin-top:56px}
+.stays{display:grid;gap:28px;margin-top:20px}
+.stays h3{font-size:20px;margin:0 0 4px}.stays h3 span{font-weight:400;color:#cdd6f3;font-size:15px;margin-left:8px}
+.stays .snote{color:#cdd6f3;font-size:14px;margin:0 0 10px}
+.hl3{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.hcard{display:block;padding:14px;background:rgba(255,255,255,.08);border-radius:8px;color:inherit;text-decoration:none;border:1px solid transparent}
+.hcard:hover,.hcard:focus-visible{border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.12)}
+.hcard b{display:block;font-size:16px}.hcard .bv{font-size:12px;font-weight:600;background:var(--gold);color:#fff;border-radius:99px;padding:1px 8px;margin-left:6px;vertical-align:2px}
+.hcard .sc{display:inline-block;margin:8px 6px 6px 0;font-size:13px;font-weight:600;background:#fff;color:var(--ind);border-radius:6px;padding:2px 7px}
+.hcard .sc.c{background:rgba(255,255,255,.16);color:#fff;font-weight:500}
+.hcard small{display:block;color:#cdd6f3;font-size:14px;line-height:1.45}
+.hcard .pr{display:block;margin-top:6px;font-weight:600}.hcard .pr i{font-style:normal;font-weight:400;color:#cdd6f3}
 .chk{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:10px;margin-top:20px}
 .chk label{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;background:rgba(255,255,255,.08);border-radius:8px;cursor:pointer;min-height:44px}
 .chk input{width:22px;height:22px;flex:none;margin-top:2px;accent-color:var(--red)}
@@ -253,6 +265,9 @@ svg.route{max-height:none!important}
   <p class="lede">In the order to book them. “Book by” is the latest sensible date; “Opens” is the day sales or seats open, so book on that day. Ticks are saved in this browser only.</p>
   <div class="prog"><div id="bar" style="width:0"></div></div>
   <div class="chk" id="chk"></div>
+  <h2 class="stay-h" id="stay">Where to stay</h2>
+  <p class="lede">Booking.com picks rated 9 or higher, with cleanliness 9.4 or higher and larger rooms than usual for Japan. Prices are totals for two for the whole stay, as listed on 21 Dec 2026 for your dates; they will move. In Hakone every pick has its own open-air bath in the room, so the tattoo is not a problem. On Koyasan, check the room has its own bathroom before you book.</p>
+  <div class="stays" id="stays"></div>
 </div></section>
 
 <section class="band page-top" id="budget" data-page="budget" hidden><div class="wrap">
@@ -495,6 +510,34 @@ const upd=()=>{const n=book.filter(([k])=>document.getElementById('b-'+k).checke
 chk.addEventListener('change',e=>{const k=e.target.id.slice(2);st[k]=e.target.checked;try{localStorage.setItem('jp27',JSON.stringify(st))}catch(err){}upd()});
 upd();
 
+const STAY=[
+['Tokyo','Wed 12 → Sun 16 May · 4 nights','2027-05-12','2027-05-16','Shinjuku is best: the Romancecar to Hakone leaves from Shinjuku station.',[
+ ['Hotel Matsunoi Shurin','hoterusong-nojing-jiu-lin',9.5,9.7,'Deluxe Double, 26 m²',826,'Hyakunin-cho, by Shin-Okubo station, one stop from Shinjuku',1],
+ ['Real Okubo Apartment Hotel','riaruda-jiu-bao-apartment',9.3,9.5,'Apartment, 35 m², with a kitchen',947,'Okubo, a 15-minute walk to Shinjuku'],
+ ['Hotel Groove Shinjuku','groove-shinjuku-a-parkroyal',9.1,9.5,'Deluxe King, 25 m² (Premier King, 32 m², about €2,050)',1708,'Kabukicho, 5 minutes from Shinjuku station'],
+ ['Keio Plaza Hotel Premier Grand','keio-plaza-tokyo-premier-grand',9.4,9.7,'Club floor Superior King, 34 m², lounge access',2148,'West Shinjuku, next to the station. The splurge.']]],
+['Hakone','Sun 16 → Mon 17 May · 1 night','2027-05-16','2027-05-17','Prices are with dinner and breakfast, in rooms with their own open-air bath.',[
+ ['Tsukino Yado Sara','hakone-tsukino-yado-sara',9.0,9.4,'Twin with open-air bath, 36 m²',436,'Hakone-Yumoto, near the station: easy start to Kyoto on Monday',1],
+ ['Mizunoto','hakone-kowakudani-onsen-mizunoto',9.1,9.5,'Japanese-Western room with open-air bath, 35 m²',465,'Kowakudani, halfway up the mountain'],
+ ['Hakone Ashinoko Hanaori','hakone-ashinoko-hanaori',9.1,9.5,'Standard room with open-air bath, 32 m²',586,'Togendai on Lake Ashi, where the ropeway ends'],
+ ['Suiun','qiang-luo-wen-quan-xue-yue-hua-bie-di-cui-yun',9.5,9.8,'Twin with tatami area and open-air bath, 38 m²',609,'Gora, on the mountain train line']]],
+['Kyoto','Mon 17 → Fri 21 May · 4 nights','2027-05-17','2027-05-21','Stay near Gion or the river: most days start or end there.',[
+ ['Tassel Hotel Sanjo Shirakawa','tassel-hotel-sanjo-shirakawa',9.2,9.6,'Large Twin, 36 m² (Superior Twin, 25 m², €482)',826,'Higashiyama, a 10-minute walk to Gion',1],
+ ['Kyo no yado en','jing-nosu-en-jing-du-shi',9.4,9.7,'One-bedroom apartment, 29 m²',522,'Gojo, a 10-minute walk to Kiyomizu-dera'],
+ ['Hotel Traveltine Kyoto Kiyamachi','hoterutoraberuteinjing-du-mu-wu-ting',9.3,9.5,'Premier Twin, 28 m² (Superior Twin, 25 m², €529)',784,'Kiyamachi, by Pontocho and the river'],
+ ['Gion Elite Terrace','gion-elite-terrace',9.3,9.6,'Family Twin, 34 m²',1028,'Higashiyama, near Yasaka Shrine'],
+ ['Hotel Gion Ichirin','gion-ichirin',9.6,9.8,'Standard Double, 30 m²',1446,'In Gion itself. The splurge.']]],
+['Koyasan','Fri 21 → Sat 22 May · 1 night','2027-05-21','2027-05-22','Temple lodgings; prices include the vegetarian dinner and breakfast.',[
+ ['Yochiin','yochiin',9.2,9.4,'Deluxe Twin, 35 m²',568,'Central Koyasan',1],
+ ['Rengejoin (Sanadabo)','renjejoin',9.1,9.4,'Junior Suite, 44–55 m²',649,'East end, near the Okunoin bus stops'],
+ ['Fudoin','su-fang-bu-dong-yuan',9.5,9.6,'Deluxe room in the garden annex, 40 m²',846,'Central Koyasan']]],
+['Osaka','Sat 22 → Tue 25 May · 3 nights','2027-05-22','2027-05-25','Next to Nankai Namba station, for the Koyasan train in and the Rapi:t to the airport.',[
+ ['Fraser Residence Nankai Osaka','fraser-residence-nankai-osaka',9.2,9.5,'Deluxe one-bedroom apartment, 40 m², breakfast included',584,'Namba, 3 minutes from Nankai Namba',1],
+ ['Hotel Royal Classic Osaka','royal-classic-osaka',9.2,9.5,'Standard Twin, 30 m²',670,'Namba, opposite Nankai Namba'],
+ ['Centara Grand Hotel Osaka','centara-grand-osaka',9.1,9.5,'Deluxe Twin, 27 m²',617,'Next to Namba Parks and Nankai Namba']]]];
+const nts=(a,b)=>Math.round((new Date(b)-new Date(a))/864e5);
+document.getElementById('stays').innerHTML=STAY.map(([c,when,ci,co,note,hs])=>`<section><h3>${c}<span>${when}</span></h3><p class="snote">${note}</p><div class="hl3">${hs.map(([n,sl,sc,cl,room,p,area,pick])=>`<a class="hcard" href="https://www.booking.com/hotel/jp/${sl}.en-gb.html?checkin=${ci}&checkout=${co}&group_adults=2&no_rooms=1&selected_currency=EUR" target="_blank" rel="noopener"><b>${n}${pick?'<span class="bv">Best value</span>':''}</b><span class="sc">${sc.toFixed(1)}</span><span class="sc c">Clean ${cl.toFixed(1)}</span><small>${room}</small><small>${area}</small><span class="pr">€${p.toLocaleString('en-GB')} <i>for ${nts(ci,co)} night${nts(ci,co)>1?'s':''} · about €${Math.round(p/nts(ci,co))} a night</i></span></a>`).join('')}</div></section>`).join('');
+
 const know=[
 ['Forward your luggage twice','Takkyubin from the hotel desk, about ¥2,000–3,000 a bag. Tokyo → Kyoto on day 4, Kyoto → Osaka on day 9, so you only carry a day bag to Hakone and Koyasan.'],
 ['Pay with Suica','Add it to Apple Wallet. It works on trains, metro and buses in every city here, and at convenience stores.'],
@@ -511,11 +554,11 @@ document.getElementById('credits').innerHTML=Object.entries(PH).filter(([,v])=>v
 const FX=170,eur=n=>'€'+(Math.round(n/10)*10).toLocaleString('en-GB'),rng=(l,h)=>l===h?eur(l):`${eur(l)}–${eur(h).slice(1)}`;
 const BUD=[
 {g:'Hotels',c:'var(--ind)',hotel:1,rows:[
- ['Tokyo','Wed 12 → Sun 16 May',4,120,190,'Mid-range double near Shinjuku (handy for the Romancecar), Ueno or Ginza.'],
- ['Hakone ryokan','Sun 16 → Mon 17 May',1,265,470,'¥45–80k for two, onsen, kaiseki dinner and breakfast included.'],
- ['Kyoto','Mon 17 → Fri 21 May',4,140,230,'Mid-May is peak season. Near Gion or Kyoto Station.'],
- ['Koyasan temple stay','Fri 21 → Sat 22 May',1,175,235,'¥30–40k for two, vegetarian dinner and breakfast included.'],
- ['Osaka, near Namba','Sat 22 → Tue 25 May',3,110,170,'Rapi:t to the airport leaves from Namba.']]},
+ ['Tokyo','Wed 12 → Sun 16 May',4,205,425,'Shinjuku. From Hotel Matsunoi Shurin to Hotel Groove Shinjuku; see Where to stay.'],
+ ['Hakone ryokan','Sun 16 → Mon 17 May',1,435,610,'Room with its own open-air bath; kaiseki dinner and breakfast included.'],
+ ['Kyoto','Mon 17 → Fri 21 May',4,130,260,'Near Gion. From Kyo no yado en to Gion Elite Terrace.'],
+ ['Koyasan temple stay','Fri 21 → Sat 22 May',1,570,650,'Larger room, vegetarian dinner and breakfast included.'],
+ ['Osaka, near Namba','Sat 22 → Tue 25 May',3,195,225,'Next to Nankai Namba for the Rapi:t to the airport.']]},
 {g:'Flights',c:'#4a5563',rows:[
  ['Bucharest → Tokyo, Kansai (KIX) → Bucharest','One open-jaw ticket, one stop each way, about €800–1,300 each.',1600,2600]]},
 {g:'Trains and transport',c:'#3d7a4f',rows:[
